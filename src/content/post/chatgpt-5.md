@@ -7,7 +7,7 @@ tags:
 pubDate: 2025-08-29
 ---
 
-![Source: The Elm](https://elm.umaryland.edu/elm-stories/2023/ArtIntell.jpg)
+![Illustration of artificial intelligence used for an article on the release of ChatGPT 5](https://elm.umaryland.edu/elm-stories/2023/ArtIntell.jpg "Source: The Elm")
 
 The highly awaited ChatGPT-5 is now available and is a prominent improvement. To start, returning users of the software will find that this new version feels faster and more natural. Additionally, it is able to recall information from previous chats and easily integrate them into newer conversations, meaning less time can be spent repeating details. Whether it is to draft emails, tutor yourself through difficult subjects, or simply explore ideas, the machine is much more responsive and adaptable than before.
 

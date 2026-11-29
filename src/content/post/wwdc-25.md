@@ -7,7 +7,7 @@ tags:
 pubDate: 2025-06-30
 ---
 
-![](https://developer.apple.com/click/images/mcfly/day5-dfg-todayat-friday_2x.jpg)
+![Apple WWDC 25 developer conference graphic](https://developer.apple.com/click/images/mcfly/day5-dfg-todayat-friday_2x.jpg)
 
 Apple’s WWDC 25 conference has recently concluded, leaving both developers and customers ecstatic about the company’s latest developments in artificial intelligence and iOS. 
 The event spotlighted major upgrades for Siri, which is now enabled by new on-device and cloud-based AI engines that allow for more natural conversations and proactive, take-charge assistance. In this refreshed vision for Apple Intelligence, users can now benefit from new features, which include Live Translation, Visual Intelligence for analyzing real-world images, and creative tools such as Image Playground and Genmoji, which is now improved with ChatGPT integration, allowing the app to generate unique images in varied artistic styles. Furthermore, Shortcuts can now be directly involved with these AI capabilities, making daily tasks and workflows more efficient.

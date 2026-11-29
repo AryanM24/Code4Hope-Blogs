@@ -3,12 +3,26 @@ import dayjs from 'dayjs';
 import { type CollectionEntry, getCollection } from 'astro:content';
 import i18next from '@/i18n';
 import PageLayout from '@/components/layouts/PageLayout.astro';
-import ArticleJsonLd from '@/components/json-ld/article.astro';
+import JsonLd from '@/components/json-ld/JsonLd.astro';
 import Button from '@/components/button/Button.astro';
 import AffixTitle from '@/components/affix-title/AffixTitle.astro';
 import Toc from '@/components/toc/Toc.astro';
 import slateConfig from '~@/slate.config';
-import { getFullTitle } from '@/helpers/utils';
+import {
+  DEFAULT_AUTHOR,
+  DEFAULT_OG_IMAGE,
+  ORGANIZATION,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  authorNode,
+  breadcrumbs,
+  getPostImage,
+  postUrl,
+  siteGraph,
+  wordCount,
+} from '@/helpers/seo';
+import { tagSlug } from '@/helpers/tags';
 import 'remark-block-containers/css';
 import '@/assets/style/blog.css';
 
@@ -50,27 +64,71 @@ const formattedPubDate = pubDate.isSame(dayjs(), 'year')
 const lastModifiedDateValue: Date = lastModifiedDate.isValid() 
   ? lastModifiedDate.toDate() 
   : (post.data.pubDate || new Date());
+
+const author = post.data.author ?? DEFAULT_AUTHOR;
+const tags = post.data.tags ?? [];
+const url = postUrl(post.slug);
+const cover = getPostImage(post);
+const coverSrc = cover?.src ?? DEFAULT_OG_IMAGE;
+const coverAlt = cover?.alt ?? post.data.title;
+const markdownUrl = `/blog/${post.slug}.md`;
+
+const jsonLd = siteGraph([
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    headline: post.data.title,
+    name: post.data.title,
+    description: post.data.description,
+    image: { '@type': 'ImageObject', url: absoluteUrl(coverSrc), caption: coverAlt },
+    datePublished: post.data.pubDate?.toISOString(),
+    dateModified: lastModifiedDateValue.toISOString(),
+    author: authorNode(author),
+    publisher: { '@id': `${ORGANIZATION.url}/#organization` },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    inLanguage: slateConfig.lang ?? 'en-US',
+    keywords: tags.join(', '),
+    articleSection: tags[0],
+    wordCount: wordCount(post.body),
+    timeRequired: `PT${Math.max(1, Math.round(Number(minutesRead) || 1))}M`,
+    encodingFormat: 'text/html',
+    associatedMedia: { '@type': 'MediaObject', contentUrl: absoluteUrl(markdownUrl), encodingFormat: 'text/markdown' },
+  },
+  breadcrumbs([
+    { name: SITE_NAME, url: SITE_URL },
+    { name: post.data.title, url },
+  ]),
+]);
 ---
 
-<PageLayout title={post.data.title} description={post.data.description}>
-  <ArticleJsonLd
-    slot="json-ld"
-    title={getFullTitle(post.data.title)}
-    description={post.data.description}
-    pubDate={post.data.pubDate}
-    lastModified={lastModifiedDateValue}
-  />
+<PageLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={coverSrc}
+  imageAlt={coverAlt}
+  type="article"
+  author={author}
+  publishedTime={post.data.pubDate}
+  modifiedTime={lastModifiedDateValue}
+  tags={tags}
+  markdownUrl={markdownUrl}
+>
+  <JsonLd slot="json-ld" data={jsonLd} />
   <AffixTitle title={post.data.title} offsetTop={100} />
 
   <div class="mb-16" slot="header">
     <Button href="/" aria-label="Back to all posts">←</Button>
   </div>
 
-  <div class="blog-content">
-    <div class="mb-16">
+  <article class="blog-content">
+    <header class="mb-16">
       <h1>{post.data.title}</h1>
-      <div class="text-slate10 flex items-center gap-2">
-        <span>{formattedPubDate}</span>
+      <div class="text-slate10 flex flex-wrap items-center gap-2">
+        <span>By <a href={ORGANIZATION.url} rel="author" style="color:inherit">{author}</a></span>
+        <span>·</span>
+        <time datetime={post.data.pubDate?.toISOString()}>{formattedPubDate}</time>
         {!!slateConfig.readTime && <span>·</span>}
         {
           slateConfig.readTime && (
@@ -82,16 +140,37 @@ const lastModifiedDateValue: Date = lastModifiedDate.isValid()
           )
         }
       </div>
-    </div>
+    </header>
     <Content />
-    {
-      slateConfig.lastModified && (
-        <div class="text-slate8">
-          {i18next.t('blog.lastModified')} {lastModified}
-        </div>
-      )
-    }
-  </div>
+    <footer>
+      {
+        slateConfig.lastModified && (
+          <div class="text-slate8">
+            {i18next.t('blog.lastModified')} <time datetime={lastModifiedDateValue.toISOString()}>{lastModified}</time>
+          </div>
+        )
+      }
+    </footer>
+  </article>
+  <nav class="mb-16" aria-label="Topics">
+        {
+          tags.length > 0 && (
+            <ul class="flex flex-wrap gap-2" aria-label="Topics">
+              {tags.map((tag) => (
+                <li>
+                  <a
+                    href={`/tags/${tagSlug(tag)}`}
+                    rel="tag"
+                    class="bg-slate3 text-slate11 hover:bg-slate4 hover:text-slate12 block rounded-full px-3 py-1 text-sm no-underline transition-colors"
+                  >
+                    {tag}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+  </nav>
   <!-- E 内容 -->
   <!-- S 目录 -->
   <Toc

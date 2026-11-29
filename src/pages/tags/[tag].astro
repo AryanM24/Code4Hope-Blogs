@@ -1,0 +1,73 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PageLayout from '@/components/layouts/PageLayout.astro';
+import JsonLd from '@/components/json-ld/JsonLd.astro';
+import Button from '@/components/button/Button.astro';
+import PostList from '@/components/post-list/PostList.astro';
+import { SITE_NAME, SITE_URL, breadcrumbs, postUrl, siteGraph } from '@/helpers/seo';
+import { tagSlug } from '@/helpers/tags';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('post', ({ data }) => data.draft !== true);
+  const byTag = new Map<string, { name: string; posts: CollectionEntry<'post'>[] }>();
+  for (const post of posts) {
+    for (const tag of post.data.tags ?? []) {
+      const slug = tagSlug(tag);
+      if (!slug) continue;
+      if (!byTag.has(slug)) byTag.set(slug, { name: tag, posts: [] });
+      byTag.get(slug)!.posts.push(post);
+    }
+  }
+  return [...byTag].map(([slug, value]) => ({ params: { tag: slug }, props: value }));
+}
+
+const { name, posts } = Astro.props;
+const url = `${SITE_URL}/tags/${Astro.params.tag}`;
+const description = `${posts.length} ${posts.length === 1 ? 'article' : 'articles'} from Code4Hope about ${name}: ${posts
+  .slice(0, 3)
+  .map((p) => p.data.title)
+  .join('; ')}.`;
+
+const jsonLd = siteGraph([
+  {
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: `${name} | ${SITE_NAME}`,
+    description,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: name,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((post, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: postUrl(post.slug),
+        name: post.data.title,
+      })),
+    },
+  },
+  breadcrumbs([
+    { name: SITE_NAME, url: SITE_URL },
+    { name: 'Topics', url: `${SITE_URL}/tags` },
+    { name, url },
+  ]),
+]);
+---
+
+<PageLayout title={name} description={description}>
+  <JsonLd slot="json-ld" data={jsonLd} />
+  <div class="mb-16" slot="header">
+    <Button href="/" aria-label="Back to all posts">←</Button>
+  </div>
+  <section class="mb-16">
+    <h1 class="text-slate12 text-[40px] leading-tight font-semibold">{name}</h1>
+    <p class="text-slate10 text-xl">
+      {posts.length}
+      {posts.length === 1 ? 'article' : 'articles'} from Code4Hope · <a class="hover:text-slate12" href="/tags">All topics</a>
+    </p>
+  </section>
+  <section class="mb-16">
+    <PostList posts={posts} />
+  </section>
+</PageLayout>

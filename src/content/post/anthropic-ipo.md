@@ -8,7 +8,7 @@ tags:
 pubDate: 2026-11-22
 ---
 
-![Source: Mike Segar / Reuters via Al Jazeera](/anthropic-ipo-times-square.webp)
+![An Anthropic billboard on One Times Square next to the Nasdaq tower in New York on the day Anthropic began trading as ANT](/anthropic-ipo-times-square.webp "Source: Mike Segar / Reuters via Al Jazeera")
 
 For most of the last few years, the companies building the most advanced AI models have been private, which meant that the public mostly judged them by their products rather than their finances. That changed on November 19. Anthropic, the company behind the Claude models, began trading on the Nasdaq under the ticker ANT after pricing its initial public offering at $83 a share, above the $70 to $78 range it had originally marketed ([TechCrunch](https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/)). The offering raised about $81 billion, making it the largest IPO on record, and valued the company at roughly $1.5 trillion on a fully diluted basis ([The Next Web](https://thenextweb.com/news/anthropic-ipo-prices-83-share-1-5-trillion-record-raise)). The size of the debut reveals how much investors believe AI will reshape the economy, but the way the stock behaved on its first day shows that the same investors are still unsure how to put a price on that belief.
 

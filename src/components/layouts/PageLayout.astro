@@ -2,40 +2,64 @@
 import HeadMeta from './HeadMeta.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import NormalJsonLd from '@/components/json-ld/normal.astro';
+import JsonLd from '@/components/json-ld/JsonLd.astro';
 import slateConfig from '~@/slate.config';
 import { getFullTitle } from '@/helpers/utils';
+import { DEFAULT_OG_IMAGE, SITE_URL, siteGraph } from '@/helpers/seo';
 import '@/assets/style/common.css';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  author?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  markdownUrl?: string;
+  noindex?: boolean;
 }
 
 const {
   title = '',
   description = slateConfig.description,
-  image = '/og_image.png',
+  image = DEFAULT_OG_IMAGE,
+  imageAlt,
+  ...rest
 } = Astro.props;
 const fullTitle = getFullTitle(title);
-
+const pageUrl = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site).href;
 ---
 
 <!doctype html>
 <html lang={slateConfig.lang}>
   <head>
-    <HeadMeta title={fullTitle} description={description} image={image} />
+    <HeadMeta title={fullTitle} description={description} image={image} imageAlt={imageAlt} {...rest} />
     <slot name="json-ld">
-      <NormalJsonLd title={fullTitle} description={description} image={image} />
+      <JsonLd
+        data={siteGraph([
+          {
+            '@type': 'WebPage',
+            '@id': `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: fullTitle,
+            description,
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+          },
+        ])}
+      />
     </slot>
   </head>
   <body class="bg-slate1">
-    <div class="m-auto flex min-h-dvh max-w-180 flex-col px-6 pb-6 pt-18">
+    <div class="max-w-180 m-auto flex min-h-dvh flex-col px-6 pt-18 pb-6">
       <slot name="header">
         <Header />
       </slot>
-      <slot />
+      <main class="flex flex-col">
+        <slot />
+      </main>
       <slot name="footer">
         <Footer />
       </slot>

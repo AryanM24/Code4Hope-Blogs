@@ -7,7 +7,7 @@ tags:
 pubDate: 2026-01-19
 ---
 
-![Source: AI Insider](https://theaiinsider.tech/wp-content/uploads/2025/12/OAI_Disney_Hero_16x9.jpg)
+![Disney and OpenAI partnership announcement graphic](https://theaiinsider.tech/wp-content/uploads/2025/12/OAI_Disney_Hero_16x9.jpg "Source: AI Insider")
 
 In a significant change that concluded the 2025 calendar year, The Walt Disney Company and OpenAI announced a partnership on December 11. This partnership signals a new phase in the relationship between traditional media and generative artificial intelligence.
 

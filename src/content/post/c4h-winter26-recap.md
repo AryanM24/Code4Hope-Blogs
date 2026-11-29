@@ -9,7 +9,7 @@ tags:
 pubDate: 2026-11-29
 ---
 
-![](/winter26-recap.webp)
+![Collage of Code4Hope's Winter 2026: two virtual Hack to Business workshops on Zoom with JPS Robotics and the Winner in a Box open-source repository on GitHub](/winter26-recap.webp)
 
 This winter was Code4Hope's most ambitious season yet, and we ran all of it without hosting a single in-person event. We built a selective mentorship program from the ground up, drew more than 100 applicants, and paired a cohort of 18 with mentors from industry and top computer science programs. We took our signature workshop online with JPS Robotics and taught more than 50 students across two sessions. We released our first open-source project, a toolkit that any hackathon team in the world can use. Together, these three projects show that Code4Hope has grown from an organization that runs events into an organization students can rely on all year.
 

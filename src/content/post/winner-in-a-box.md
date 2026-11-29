@@ -8,7 +8,7 @@ tags:
 pubDate: 2026-11-27
 ---
 
-![](/winner-in-a-box.webp)
+![The Code4Hope winner-in-a-box GitHub repository with folders for agent skills, the tech stack, and starter templates](/winner-in-a-box.webp)
 
 Any hackathon team in the world can now clone a repository we built and start from the same foundation the strongest teams use. That repository is the **Code4Hope Hackathon Winner in a Box**, and it marks the start of something we have wanted to do for a long time, which is building in the open. For years, most of what Code4Hope made stayed inside the room it was made for. We built workshops, setups, templates, and advice for the teams at our events, and that work helped the students in front of us and then sat in a folder until the next event. We decided that our work should keep helping people after an event ends, and we chose Winner in a Box as our entry point into open source because it attacks a problem we see at every single hackathon.
 

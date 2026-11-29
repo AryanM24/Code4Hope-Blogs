@@ -7,7 +7,7 @@ tags:
 pubDate: 2025-06-30
 ---
 
-![Source: The Economist](https://www.economist.com/cdn-cgi/image/width=1424,quality=80,format=auto/content-assets/images/20240420_MAP501.jpg)
+![The Economist map of Iran, Israel and regional proxy groups across the Middle East](https://www.economist.com/cdn-cgi/image/width=1424,quality=80,format=auto/content-assets/images/20240420_MAP501.jpg "Source: The Economist")
 
 The Iran–Israel proxy conflict has become a test for the potential power of advanced military and cyber technologies. Israel’s Iron Dome and other missile defense systems, while effective, are expensive to operate, as they cost tens of thousands of dollars per interception. As a result of this, Israel is developing more cost-efficient laser-based defense systems. Iran, however, is focusing more on cyber operations as they target infrastructure and financial systems in Israel and their allied countries. These attacks are often carried out through proxies that incorporate malware, espionage, and denial-of-service campaigns.
 

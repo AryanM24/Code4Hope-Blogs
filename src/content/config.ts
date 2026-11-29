@@ -12,6 +12,12 @@ const postCollection = defineCollection({
       tags: z.array(z.string()).optional(),
       /** Whether it's a draft */
       draft: z.boolean().optional(),
+      /** Author name shown in the byline and structured data (defaults to The Code4Hope Team) */
+      author: z.string().optional(),
+      /** Social card image; defaults to the first image in the post */
+      image: z.string().optional(),
+      /** Alt text for the social card image */
+      imageAlt: z.string().optional(),
       /** Publish date (required when not draft) */
       pubDate: z.coerce.date().optional(),
     })

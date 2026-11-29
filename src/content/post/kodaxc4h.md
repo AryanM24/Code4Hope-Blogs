@@ -8,7 +8,7 @@ tags:
 pubDate: 2025-11-19
 ---
 
-![Koda Finance Workshop at Divergent x Code4Hope Hackathon](/koda@c4hxdiv25.webp)
+![A KODA Finance presenter leading a finance workshop for students at the Divergent x Code4Hope Hackathon](/koda@c4hxdiv25.webp "Koda Finance Workshop at Divergent x Code4Hope Hackathon")
 
 
 Last week, Code4Hope participants at the "Divegrent and Code4Hope Hackathon 2025" took part in a workshop led by KODA Finance, a nonprofit startup that is changing the landscape of financial literacy for teenagers through their innovative financial tracking dashboard. The session was full of valuable insight for teams competing in the Finance challenge track. Attendees were urged to think past the usual budgeting applications and instead pursue solutions that can genuinely make a difference.

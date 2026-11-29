@@ -9,7 +9,7 @@ tags:
 pubDate: 2025-07-01
 ---
 
-![](/junerecap.webp)
+![Collage of Code4Hope at HackJPS 2025: students coding at cafeteria tables, Code4Hope members presenting pitch tips at a podium, and teams working on laptops](/junerecap.webp)
 
 June was a month of meaningful execution at Code4Hope. We had the chance to work directly with students at HackJPS, host the first round of our annual hackathon, and launch new platforms to share the work being done across our community. 
 

@@ -6,7 +6,7 @@ interface Props {
   copyright?: string;
 }
 
-const { copyright = slateConfig.footer?.copyright } = Astro.props;
+const { copyright = `© Code4Hope ${new Date().getFullYear()}` } = Astro.props;
 ---
 
 <footer class="mt-auto">

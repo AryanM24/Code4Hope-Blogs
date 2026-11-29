@@ -4,6 +4,9 @@ import i18next from '@/i18n';
 import PageLayout from '@/components/layouts/PageLayout.astro';
 // import Button from '@/components/button';
 import slateConfig from '~@/slate.config';
+import JsonLd from '@/components/json-ld/JsonLd.astro';
+import { SITE_NAME, SITE_URL, ORGANIZATION, authorNode, DEFAULT_AUTHOR, postUrl, siteGraph, absoluteUrl, getPostImage } from '@/helpers/seo';
+import { tagSlug } from '@/helpers/tags';
 
 const postCollection = await getCollection('post', ({ data }) => {
   return import.meta.env.DEV || data.draft !== true;
@@ -52,17 +55,47 @@ const posts = [...postCollection]
       isCurrentMonth,
     };
   });
+
+const jsonLd = siteGraph([
+  {
+    '@type': 'Blog',
+    '@id': `${SITE_URL}/#blog`,
+    url: SITE_URL,
+    name: SITE_NAME,
+    description: slateConfig.description,
+    publisher: { '@id': `${ORGANIZATION.url}/#organization` },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    blogPost: [...postCollection]
+      .sort((a, b) => b.data.pubDate!.getTime() - a.data.pubDate!.getTime())
+      .map((post) => {
+        const image = getPostImage(post);
+        return {
+          '@type': 'BlogPosting',
+          '@id': `${postUrl(post.slug)}#article`,
+          url: postUrl(post.slug),
+          headline: post.data.title,
+          description: post.data.description,
+          datePublished: post.data.pubDate?.toISOString(),
+          author: authorNode(post.data.author ?? DEFAULT_AUTHOR),
+          keywords: (post.data.tags ?? []).join(', '),
+          ...(image ? { image: absoluteUrl(image.src) } : {}),
+        };
+      }),
+  },
+]);
 ---
 
 <PageLayout>
+  <JsonLd slot="json-ld" data={jsonLd} />
   <section class="relative mb-16">
-    <h3 class="text-[40px] font-semibold leading-tight text-slate12">
+    <h1 class="text-[40px] font-semibold leading-tight text-slate12">
       Code4Hope
-    </h3>
+    </h1>
     <p class="text-xl text-slate10">{slateConfig.description}</p>
   </section>
 
-  <section class="mb-16">
+  <section class="mb-16" aria-labelledby="latest-posts">
+    <h2 id="latest-posts" class="sr-only">Latest posts</h2>
     <div class="text-base text-slate12">
       {
         posts.map((item) => {
@@ -100,13 +133,19 @@ const posts = [...postCollection]
   </section>
 
   <!-- S 标签 -->
-  <section class="mb-16">
+  <section class="mb-16" aria-labelledby="topics">
+    <h2 id="topics" class="sr-only">Topics</h2>
     <ul class="flex flex-wrap gap-2 text-base text-slate10">
       {
         tags.map(({ name, count }) => (
-          <li class="block cursor-pointer rounded-full bg-slate3 px-4 py-2 text-slate10 transition-all hover:bg-slate4 hover:text-slate11">
-            {name}
-            <sup class="text-[10px] text-slate8">{count}</sup>
+          <li>
+            <a
+              href={name === i18next.t('common.all') ? '/' : `/tags/${tagSlug(name)}`}
+              class="block rounded-full bg-slate3 px-4 py-2 text-slate10 transition-colors hover:bg-slate4 hover:text-slate11"
+            >
+              {name}
+              <sup class="text-[10px] text-slate8">{count}</sup>
+            </a>
           </li>
         ))
       }

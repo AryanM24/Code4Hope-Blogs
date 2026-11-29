@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '@/components/layouts/PageLayout.astro';
+import Button from '@/components/button/Button.astro';
+import { tagSlug } from '@/helpers/tags';
+
+const posts = await getCollection('post', ({ data }) => data.draft !== true);
+const counts = new Map<string, number>();
+for (const post of posts) for (const tag of post.data.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<PageLayout title="Topics" description="Browse every Code4Hope blog topic, from hackathons and mentorship to AI, open source, and tech news.">
+  <div class="mb-16" slot="header">
+    <Button href="/" aria-label="Back to all posts">←</Button>
+  </div>
+  <section class="mb-16">
+    <h1 class="text-slate12 text-[40px] leading-tight font-semibold">Topics</h1>
+    <p class="text-slate10 text-xl">Everything we have written, grouped by subject.</p>
+  </section>
+  <ul class="mb-16 flex flex-wrap gap-2 text-base">
+    {
+      tags.map(([name, count]) => (
+        <li>
+          <a
+            href={`/tags/${tagSlug(name)}`}
+            class="bg-slate3 text-slate10 hover:bg-slate4 hover:text-slate11 block rounded-full px-4 py-2 transition-colors"
+          >
+            {name}
+            <sup class="text-slate8 text-[10px]">{count}</sup>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</PageLayout>

@@ -9,8 +9,6 @@ tags:
 pubDate: 2025-08-29
 ---
 
-![]()
-
 This summer, Code4Hope made its mark with a reimagined hackathon, engaging workshops, and impactful community initiatives—all focused on using technology for real-world, human-centered change.
 **C4H'25 Hackathon** was far from a traditional competition. Rather than working off preset problem statements, participating teams chose fictional companies—ranging from techstartups to non-tech organizations—and tackled genuine challenges those companies could face. These problems spanned product issues, customer gaps, or the development of enterprise tools, all anchored in the idea that technology should help social impact organizations amplify their mission. The process began virtually in Round 1, where teams collaborated to identify solutions of genuine value. The Top 15 teams earned a golden ticket to Microsoft’s Times Square office, where they showcased their ideas in-person for industry leaders at Round 2. The structure championed innovation with purpose—challenging participants to create tools and systems that could empower organizations and benefit communities in tangible ways.
 

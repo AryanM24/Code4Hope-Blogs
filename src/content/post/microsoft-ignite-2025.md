@@ -9,8 +9,6 @@ tags:
 pubDate: 2025-11-18
 ---
 
-![]()
-
 Microsoft Ignite 2025 was a turning point for enterprise AI strategy. The company said the familiar copilot era is giving way to **autonomous agents** that can plan and execute multi-step work. The centerpiece was **Agent 365**, a control plane that registers every agent inside an organization, applies access rules, and surfaces observability so teams know exactly what automated systems are doing with company data.
 
 Rather than launching isolated assistants, Microsoft introduced role-based agents like the **Sales Development Agent** and **Channel Agent** in Teams. These agents qualify leads, draft outreach, and build work-back plans without constant human prompts, all governed by the same security posture as Microsoft 365. The approach treats agents as accountable coworkers that must comply with permissions and audit trails, not as ad-hoc bots.

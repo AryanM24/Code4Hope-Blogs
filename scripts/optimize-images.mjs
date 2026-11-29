@@ -9,7 +9,7 @@ import sharp from 'sharp';
 const PUBLIC = 'public';
 const MAX_WIDTH = 1600;
 const RASTER = new Set(['.jpg', '.jpeg', '.png']);
-const KEEP = new Set(['og_image.png', 'avatar.png']); // referenced by social cards / external links
+const KEEP = new Set(['og_image.png', 'og-image.png', 'avatar.png']); // referenced by social cards / external links
 const MANIFEST = 'src/data/image-sizes.json';
 
 const files = await readdir(PUBLIC);

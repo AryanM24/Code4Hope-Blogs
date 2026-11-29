@@ -9,8 +9,6 @@ tags:
 pubDate: 2025-11-05
 ---
 
-![]()
-
 September 2025 delivered a shock to the cloud market: Oracle confirmed a five-year, $300B partnership with OpenAI to run advanced large language models and the new Stargate supercomputer on Oracle Cloud Infrastructure (OCI). The scale of the deal instantly reset expectations for Oracle, signaling that its specialized GPU clusters can compete for the most demanding AI workloads.
 
 Oracle framed the agreement as validation of its investment in high-performance computing tailored for AI. The company has spent years assembling dense GPU fleets, high-bandwidth networking, and fast storage to lure customers that need predictable performance for training frontier models. With OpenAI signing on for Stargate and future LLMs, OCI is no longer a dark horse; it is a core player in the AI infrastructure race.

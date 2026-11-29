@@ -8,7 +8,7 @@ tags:
 pubDate: 2026-11-24
 ---
 
-![Source: Tesla handout via Reuters / Al Jazeera](/tesla-cybercab.webp)
+![Overhead view of a gold Tesla Cybercab with both butterfly doors open as visitors take photos](/tesla-cybercab.webp "Source: Tesla handout via Reuters / Al Jazeera")
 
 For decades, buying a car has meant a simple trade. You pay for the vehicle, and from that point on you decide where it goes, who drives it, and when you sell it. Tesla's newest product challenges that arrangement. On November 13, Tesla opened orders for the Cybercab, its two-seat robotaxi with no steering wheel or pedals, to select customers for personal use, at a price of $29,990 before taxes with a $1,000 non-refundable deposit ([Electrek](https://electrek.co/2026/11/13/tesla-cybercab-personal-use-orders-299-subscription-geofence/)). The price sounds like a breakthrough for self-driving cars. However, the terms attached to that price show that Tesla is not really selling a car in the traditional sense, and instead is selling access to a service that happens to live in your driveway.
 

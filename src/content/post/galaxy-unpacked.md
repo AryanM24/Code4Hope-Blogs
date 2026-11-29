@@ -7,7 +7,7 @@ tags:
 pubDate: 2025-08-29
 ---
 
-![Source: Tech Radar](https://cdn.mos.cms.futurecdn.net/8hU8Wvxu9oRen6BrtT5B4d-1200-80.jpg)
+![Samsung Galaxy Unpacked devices on display](https://cdn.mos.cms.futurecdn.net/8hU8Wvxu9oRen6BrtT5B4d-1200-80.jpg "Source: Tech Radar")
 
 Samsung’s latest Galaxy Unpacked event was all about refinement, not reinvention. This year’s updates focused on foldables, wearables, and a deeper push into AI, rounding out an ecosystem that now feels more tightly integrated than ever. The headliners, Galaxy Z Fold7 and Z Flip7, come with slimmer builds and more subtle polish. The Fold7 is Samsung’s thinnest yet at just 8.9mm when closed, while still offering the spacious screen that’s made it a go-to for multitaskers. AI features like Writing Assist and Drawing Assist are now baked in, aiming to quietly make everyday productivity a little easier. On the Flip7, the cover screen is nearly full-width for the first time, giving quicker access to notifications, widgets, and smart suggestions powered by Gemini—no need to even flip it open.
 
