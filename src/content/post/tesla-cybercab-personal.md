@@ -8,6 +8,8 @@ tags:
 pubDate: 2026-11-24
 ---
 
+![Source: Tesla handout via Reuters / Al Jazeera](/tesla-cybercab.webp)
+
 For decades, buying a car has meant a simple trade. You pay for the vehicle, and from that point on you decide where it goes, who drives it, and when you sell it. Tesla's newest product challenges that arrangement. On November 13, Tesla opened orders for the Cybercab, its two-seat robotaxi with no steering wheel or pedals, to select customers for personal use, at a price of $29,990 before taxes with a $1,000 non-refundable deposit ([Electrek](https://electrek.co/2026/11/13/tesla-cybercab-personal-use-orders-299-subscription-geofence/)). The price sounds like a breakthrough for self-driving cars. However, the terms attached to that price show that Tesla is not really selling a car in the traditional sense, and instead is selling access to a service that happens to live in your driveway.
 
 The most important detail is the subscription. Every Cybercab requires a $299 monthly "Autonomy Subscription," and owners cannot simply pay the purchase price and be finished ([Digital Trends](https://www.digitaltrends.com/cars/tesla-is-finally-letting-customers-buy-the-cybercab-but-theres-a-long-list-of-restrictions/)). Because the car has no steering wheel or pedals, it cannot be driven by a person at all, and owners direct it through a smartphone app as long as the subscription stays active. This changes what the subscription actually means. On a normal car, a subscription might unlock heated seats or a better navigation system, which are features the car can live without. On the Cybercab, the subscription is the only way the car can move, which means that if an owner stops paying, they are left with a $30,000 object that cannot go anywhere.
