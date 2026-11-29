@@ -8,7 +8,7 @@ tags:
 pubDate: 2026-11-27
 ---
 
-![](/winner-in-a-box.jpg)
+![](/winner-in-a-box.webp)
 
 At every hackathon we have run or judged, a lot of good ideas lose to setup. A team spends the first several hours deciding on a framework, fighting with authentication, picking a database, and trying to make the project look decent, and by the time the boring parts work there is very little time left for the part that was supposed to matter. AI coding agents have made this problem stranger instead of solving it. Students now have tools that can write huge amounts of code in minutes, but without the right instructions those tools produce generic, inconsistent work, which means the teams that win are often the ones that already knew how to set the tools up rather than the ones with the strongest idea. The **Code4Hope Hackathon Winner in a Box** is our answer to that problem, and we made it public so every team can start from the same place.
 

@@ -1,0 +1,55 @@
+---
+interface Props {
+  title: string;
+  /** Show the bar once the page has scrolled this many pixels */
+  offsetTop?: number;
+}
+
+const { title, offsetTop = 320 } = Astro.props;
+---
+
+<div
+  id="affix-title"
+  data-offset={offsetTop}
+  class="bg-slate1/90 fixed top-0 right-0 left-0 z-10 w-full -translate-y-full opacity-0 backdrop-blur-md transition-[transform,opacity] duration-300 ease-in-out"
+  aria-hidden="true"
+>
+  <div class="max-w-180 mx-auto flex items-center justify-between px-4">
+    <a
+      href="/"
+      tabindex="-1"
+      class="text-slate11 hover:text-slate12 hover:bg-slate12/5 flex h-6 w-8 items-center justify-center rounded-full transition-colors active:scale-95"
+      >←</a
+    >
+    <div class="py-4 font-bold">{title}</div>
+    <div class="w-4"></div>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('affix-title');
+  if (bar) {
+    const offset = Number(bar.dataset.offset) || 320;
+    let visible = false;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const next = window.scrollY >= offset;
+      if (next === visible) return;
+      visible = next;
+      bar.classList.toggle('-translate-y-full', !next);
+      bar.classList.toggle('opacity-0', !next);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

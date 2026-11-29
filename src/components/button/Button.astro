@@ -1,0 +1,28 @@
+---
+import './index.css';
+
+interface Props {
+  href?: string;
+  id?: string;
+  class?: string;
+  block?: boolean;
+  'aria-label'?: string;
+}
+
+const { href, id, class: className, block = false, ...rest } = Astro.props;
+const classes = ['sb-button', 'sb-button-default', block ? 'block' : 'inline-block', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a href={href} id={id} class={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" id={id} class={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

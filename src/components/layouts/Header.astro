@@ -15,6 +15,9 @@ const { avatar = slateConfig.avatar } = Astro.props;
       src={avatar}
       alt={slateConfig.title}
       draggable="false"
+      width="56"
+      height="56"
+      decoding="async"
     />
     <span>{slateConfig.title}</span>
   </div>

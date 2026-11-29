@@ -1,6 +1,6 @@
 ---
 import slateConfig from '~@/slate.config';
-import SocialLinks from '@/components/social-links';
+import SocialLinks from '@/components/social-links/SocialLinks.astro';
 
 interface Props {
   copyright?: string;
@@ -10,7 +10,7 @@ const { copyright = slateConfig.footer?.copyright } = Astro.props;
 ---
 
 <footer class="mt-auto">
-  {!!slateConfig.socialLinks && <SocialLinks client:visible />}
+  {!!slateConfig.socialLinks && <SocialLinks />}
   <div class="mt-4 flex items-center justify-between">
     <div class="text-slate8 text-sm">{copyright}</div>
   </div>

@@ -9,7 +9,7 @@ tags:
 pubDate: 2026-11-29
 ---
 
-![](/winter26-recap.jpg)
+![](/winter26-recap.webp)
 
 For most of its life, Code4Hope has measured itself by events. A season was a good season if we ran a strong hackathon or brought a workshop into a full room. This winter we did not host a single in-person event, and it was still one of our busiest seasons, because almost everything we built was designed to keep working without us standing at the front of a room. We launched a mentorship program, took our signature workshop online, and released a tool that any hackathon team can use without ever meeting us. Together, those three projects show that Code4Hope is starting to function less like an event organizer and more like an organization that students can come back to whenever they need something.
 

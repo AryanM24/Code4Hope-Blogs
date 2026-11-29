@@ -9,7 +9,7 @@ tags:
 pubDate: 2025-07-01
 ---
 
-![](/junerecap.png)
+![](/junerecap.webp)
 
 June was a month of meaningful execution at Code4Hope. We had the chance to work directly with students at HackJPS, host the first round of our annual hackathon, and launch new platforms to share the work being done across our community. 
 

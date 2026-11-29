@@ -9,7 +9,7 @@ tags:
 pubDate: 2025-06-17
 ---
 
-![Code4Hope Workshop at HackJPS 2025](/c4hworkshophackjps.jpeg)
+![Code4Hope Workshop at HackJPS 2025](/c4hworkshophackjps.webp)
 
 
 HackJPS 2025 brought together high school students from across the region for a 2-day hybrid hackathon focused on creativity, teamwork, and building impactful tech solutions. Code4Hope was proud to take part, not just as a sponsor, but as a workshop host and mentors. From engaging directly with students to leading an interactive workshop, we focused on helping participants take their projects beyond the confines of a single event and start thinking long-term.

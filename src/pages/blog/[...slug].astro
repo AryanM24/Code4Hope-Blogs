@@ -4,10 +4,9 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import i18next from '@/i18n';
 import PageLayout from '@/components/layouts/PageLayout.astro';
 import ArticleJsonLd from '@/components/json-ld/article.astro';
-import Button from '@/components/button';
-import AffixTitle from '@/components/affix-title';
-import Toc from '@/components/toc';
-import CodeGroupEvent from '@/components/code-group-event';
+import Button from '@/components/button/Button.astro';
+import AffixTitle from '@/components/affix-title/AffixTitle.astro';
+import Toc from '@/components/toc/Toc.astro';
 import slateConfig from '~@/slate.config';
 import { getFullTitle } from '@/helpers/utils';
 import 'remark-block-containers/css';
@@ -61,11 +60,10 @@ const lastModifiedDateValue: Date = lastModifiedDate.isValid()
     pubDate={post.data.pubDate}
     lastModified={lastModifiedDateValue}
   />
-  <CodeGroupEvent client:only="react" />
-  <AffixTitle title={post.data.title} offsetTop={100} client:idle />
+  <AffixTitle title={post.data.title} offsetTop={100} />
 
   <div class="mb-16" slot="header">
-    <Button id="back">←</Button>
+    <Button href="/" aria-label="Back to all posts">←</Button>
   </div>
 
   <div class="blog-content">
@@ -97,21 +95,16 @@ const lastModifiedDateValue: Date = lastModifiedDate.isValid()
   <!-- E 内容 -->
   <!-- S 目录 -->
   <Toc
-    className="fixed top-0 right-0 bottom-0 hidden w-64 xl:block"
-    listClassName="px-5 pt-44 pb-14 "
-    dataSource={headings}
-    client:visible
+    class="fixed top-0 right-0 bottom-0 hidden w-64 xl:block"
+    listClass="px-5 pt-44 pb-14"
+    headings={headings}
   />
   <!-- E 目录 -->
 </PageLayout>
 
-<script src="//unpkg.com/heti/umd/heti-addon.min.js" is:inline></script>
 <script>
-  const backBtn = document.getElementById('back');
-  backBtn?.addEventListener('click', () => {
-    window.location.href = '/';
-  });
-
-  const heti = new Heti('.blog-content');
-  heti.autoSpacing();
+  // Only wire up code-group tabs on posts that actually contain one.
+  if (document.querySelector('.code-group')) {
+    import('remark-block-containers/useCodeGroups').then(({ useCodeGroups }) => useCodeGroups());
+  }
 </script>

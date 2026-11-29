@@ -1,12 +1,8 @@
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
-import svgr from 'vite-plugin-svgr';
-import tailwindcss from "@tailwindcss/vite";
+import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import remarkGemoji from 'remark-gemoji';
-import remarkMath from 'remark-math';
-import rehypeKatex from 'rehype-katex';
 import codeImport from 'remark-code-import';
 import remarkBlockContainers from 'remark-block-containers';
 import astroExpressiveCode from 'astro-expressive-code';
@@ -14,56 +10,36 @@ import rehypeFigure from 'rehype-figure';
 
 import { remarkModifiedTime } from './plugins/remark-modified-time';
 import { remarkReadingTime } from './plugins/remark-reading-time';
+import { rehypeImageAttrs } from './plugins/rehype-image-attrs';
 import slateConfig from './slate.config';
 
-function computedIntegrations() {
-  const result = [
-    astroExpressiveCode({
-      // Explicitly configure to avoid default syntaxHighlight config
-    }), 
-    mdx({
-      syntaxHighlight: false, // Disable MDX syntax highlighting
-    }), 
-    react(), 
-    sitemap(slateConfig.sitemap)
-  ];
-
-  return result;
-}
-
-function generateAstroConfigure() {
-  const astroConfig = {
-    site: slateConfig.site,
-    integrations: computedIntegrations(),
-    markdown: {
-      syntaxHighlight: 'shiki', // Use shiki to match astroExpressiveCode's default
-      remarkPlugins: [
-        remarkGemoji,
-        remarkMath,
-        codeImport,
-        // [codesandbox, { mode: 'button' }],
-        remarkBlockContainers,
-      ],
-      rehypePlugins: [rehypeKatex, rehypeFigure],
-    },
-    vite: {
-      plugins: [
-        svgr(),
-        tailwindcss(),
-      ],
-    },
-  };
-
-  if (slateConfig.lastModified) {
-    astroConfig.markdown.remarkPlugins.push(remarkModifiedTime);
-  }
-
-  if (slateConfig.readTime) {
-    astroConfig.markdown.remarkPlugins.push(remarkReadingTime);
-  }
-
-  return astroConfig;
-}
+const remarkPlugins = [remarkGemoji, codeImport, remarkBlockContainers];
+if (slateConfig.lastModified) remarkPlugins.push(remarkModifiedTime);
+if (slateConfig.readTime) remarkPlugins.push(remarkReadingTime);
 
 // https://astro.build/config
-export default defineConfig(generateAstroConfigure());
+export default defineConfig({
+  site: slateConfig.site,
+  integrations: [astroExpressiveCode(), mdx({ syntaxHighlight: false }), sitemap(slateConfig.sitemap)],
+  markdown: {
+    syntaxHighlight: 'shiki',
+    remarkPlugins,
+    rehypePlugins: [rehypeFigure, rehypeImageAttrs],
+  },
+  // Fetch pages as soon as a link is hovered or touched, and
+  // supporting browsers prerender them, so navigation feels instant.
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
+  experimental: {
+    clientPrerender: true,
+  },
+  build: {
+    // Small stylesheets go inline to save a request; larger ones stay cacheable files.
+    inlineStylesheets: 'auto',
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

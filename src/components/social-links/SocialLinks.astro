@@ -1,0 +1,50 @@
+---
+import slateConfig from '~@/slate.config';
+import type { SocialLink } from '@/typings/config';
+
+interface Props {
+  class?: string;
+  list?: SocialLink[];
+}
+
+const { class: className, list = slateConfig.socialLinks ?? [] } = Astro.props;
+
+// Inline only the icons this site actually uses, instead of shipping every icon in CSS.
+const icons = import.meta.glob<string>('../../assets/images/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+function iconUrl(icon: SocialLink['icon']) {
+  const svg = typeof icon === 'string' ? icons[`../../assets/images/${icon}.svg`] : icon.svg;
+  return svg ? `url("data:image/svg+xml,${encodeURIComponent(svg)}")` : undefined;
+}
+---
+
+<section class:list={['flex flex-wrap items-center gap-6', className]}>
+  {
+    list.map((item) => (
+      <a
+        class="h-5 w-5 cursor-pointer text-slate10 transition-colors hover:text-slate12"
+        href={item.link}
+        target="_blank"
+        rel="noopener"
+        aria-label={item.ariaLabel ?? (typeof item.icon === 'string' ? item.icon : 'link')}
+      >
+        <span class="sb-social-icon" style={`--icon:${iconUrl(item.icon)}`} />
+      </a>
+    ))
+  }
+</section>
+
+<style>
+  .sb-social-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) no-repeat center / 100% 100%;
+    mask: var(--icon) no-repeat center / 100% 100%;
+  }
+</style>
